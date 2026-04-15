@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Daily Bible Page</title>
+    <style>
+        body { font-family: 'Georgia', serif; background-color: #f4f1ea; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; text-align: center; }
+        h1 { color: #5d4037; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
+        p { font-size: 1.5rem; color: #333; line-height: 1.6; font-style: italic; }
+        .ref { margin-top: 20px; font-weight: bold; color: #8d6e63; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Word of the Day</h1>
+    <p id="verse">Loading your daily bread...</p>
+    <div id="reference" class="ref"></div>
+</div>
+
+<script>
+    // This script fetches a random verse from a free Bible API
+    fetch('https://bible-api.com/john+3:16') // You can change this to a random endpoint later!
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('verse').innerText = data.text;
+            document.getElementById('reference').innerText = data.reference;
+        });
+</script>
+
+</body>
+</html>
